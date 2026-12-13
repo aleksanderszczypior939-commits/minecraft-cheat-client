@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "lumen",
+  "version": "${version}",
+  "name": "Lumen Client",
+  "description": "Modular client with ClickGUI and HUD editor. Gameplay-affecting modules work only in single-player and authorized private test servers.",
+  "environment": "client",
+  "entrypoints": {},
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
