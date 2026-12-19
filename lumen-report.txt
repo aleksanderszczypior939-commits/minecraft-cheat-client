@@ -1,0 +1,108 @@
+PASS safety gate sees single-player
+NOTE 61 switchable modules in the sweep
+PASS module killaura runs 8 ticks and frames without crashing
+PASS module aimassist runs 8 ticks and frames without crashing
+PASS module autoclicker runs 8 ticks and frames without crashing
+PASS module triggerbot runs 8 ticks and frames without crashing
+PASS module reach runs 8 ticks and frames without crashing
+PASS module criticals runs 8 ticks and frames without crashing
+PASS module velocity runs 8 ticks and frames without crashing
+PASS module antiknockback runs 8 ticks and frames without crashing
+PASS module hitbox runs 8 ticks and frames without crashing
+PASS module targethud runs 8 ticks and frames without crashing
+PASS module combo runs 8 ticks and frames without crashing
+PASS module freecam runs 8 ticks and frames without crashing
+PASS module fly runs 8 ticks and frames without crashing
+PASS module speed runs 8 ticks and frames without crashing
+PASS module sprint runs 8 ticks and frames without crashing
+PASS module step runs 8 ticks and frames without crashing
+PASS module nofall runs 8 ticks and frames without crashing
+PASS module spider runs 8 ticks and frames without crashing
+PASS module safewalk runs 8 ticks and frames without crashing
+PASS module autojump runs 8 ticks and frames without crashing
+PASS module elytra runs 8 ticks and frames without crashing
+PASS module autotool runs 8 ticks and frames without crashing
+PASS module fastplace runs 8 ticks and frames without crashing
+PASS module fastbreak runs 8 ticks and frames without crashing
+PASS module inventory runs 8 ticks and frames without crashing
+PASS module autoeat runs 8 ticks and frames without crashing
+PASS module cheststealer runs 8 ticks and frames without crashing
+PASS module autorespawn runs 8 ticks and frames without crashing
+PASS module fullbright runs 8 ticks and frames without crashing
+PASS module antiafk runs 8 ticks and frames without crashing
+PASS module esp runs 8 ticks and frames without crashing
+PASS module playeresp runs 8 ticks and frames without crashing
+PASS module entityesp runs 8 ticks and frames without crashing
+PASS module itemesp runs 8 ticks and frames without crashing
+PASS module tracers runs 8 ticks and frames without crashing
+PASS module nametags runs 8 ticks and frames without crashing
+PASS module storageesp runs 8 ticks and frames without crashing
+PASS module chams runs 8 ticks and frames without crashing
+PASS module breadcrumbs runs 8 ticks and frames without crashing
+PASS module waypoints runs 8 ticks and frames without crashing
+PASS module blockoverlay runs 8 ticks and frames without crashing
+PASS module indicators runs 8 ticks and frames without crashing
+PASS module crosshair runs 8 ticks and frames without crashing
+PASS module potionhud runs 8 ticks and frames without crashing
+PASS module armorhud runs 8 ticks and frames without crashing
+PASS module coordshud runs 8 ticks and frames without crashing
+PASS module fpshud runs 8 ticks and frames without crashing
+PASS module modulelist runs 8 ticks and frames without crashing
+PASS module watermark runs 8 ticks and frames without crashing
+PASS module xray runs 8 ticks and frames without crashing
+PASS module cavefinder runs 8 ticks and frames without crashing
+PASS module blockfinder runs 8 ticks and frames without crashing
+PASS module damageindicator runs 8 ticks and frames without crashing
+PASS module worldinfo runs 8 ticks and frames without crashing
+PASS module minimap runs 8 ticks and frames without crashing
+PASS module chunkborders runs 8 ticks and frames without crashing
+PASS module notifications runs 8 ticks and frames without crashing
+PASS module modulenotifications runs 8 ticks and frames without crashing
+PASS module discordrpc runs 8 ticks and frames without crashing
+PASS module customchat runs 8 ticks and frames without crashing
+PASS module sessionstats runs 8 ticks and frames without crashing
+PASS menu key 344 opens the menu  [pl.lumen.client.gui.ClickGui@16081cb]
+PASS menu key 290 opens the menu  [pl.lumen.client.gui.ClickGui@3f0e0ff3]
+PASS menu key 260 opens the menu  [pl.lumen.client.gui.ClickGui@5e4c230a]
+PASS a module keybind (F6) toggles its module
+PASS pressing it again switches it off
+PASS typing .gui in the real chat opens the menu  [pl.lumen.client.gui.ClickGui@6e6cf324]
+PASS Render3D event fires every frame  [frames 83]
+PASS Sprint makes the player sprint
+PASS Speed moves the player farther in 20 ticks  [without 4.06 blocks, with 10.96 blocks]
+PASS Reach raises the entity interaction range above 3  [range 4.0]
+PASS Step raises the step height above 0.6  [step 1.25]
+PASS Reach and Step restore the vanilla values
+PASS Fullbright raises the brightness setting
+PASS Fullbright restores the brightness setting
+PASS control: falling without NoFall hurts  [health 12.0]
+PASS NoFall prevents most of a 39 block fall (it would be lethal)  [health 20.0]
+PASS Fly keeps the player in the air  [y 207.80948674189204]
+PASS test zombie exists
+PASS KillAura attacks a zombie within range
+PASS zombie lost health or died  [health 19.06]
+PASS chat command .toggle is handled
+PASS chat command toggled Sprint on
+PASS a normal chat message is not swallowed
+PASS toggling a module pushes a notification
+PASS FreeCam activates the detached camera
+PASS FreeCam deactivates
+PASS X-Ray is rendering
+PASS profile create and switch work
+PASS switching profile restores the saved setting  [range 4.5]
+PASS the other profile keeps its own value  [range 2.0]
+PASS profile can be deleted
+PASS ClickGui page 0 is open
+PASS ClickGui page 1 is open
+PASS ClickGui page 2 is open
+PASS ClickGui page 3 is open
+PASS ClickGui page 4 is open
+PASS ClickGui page 5 is open
+PASS ClickGui page 6 is open
+PASS ClickGui page 7 is open
+PASS ClickGui page 8 is open
+PASS ClickGui page 9 is open
+PASS ClickGui page 10 is open
+PASS HUD editor opens
+PASS HUD editor drew every preview without a module crashing  [[]]
+PASS all modules enabled together survive 60 ticks  [[]]
