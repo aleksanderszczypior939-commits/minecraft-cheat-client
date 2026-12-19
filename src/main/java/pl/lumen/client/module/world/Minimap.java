@@ -5,6 +5,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.state.BlockState;
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.gfx.Draw;
 import pl.lumen.client.gfx.Theme;

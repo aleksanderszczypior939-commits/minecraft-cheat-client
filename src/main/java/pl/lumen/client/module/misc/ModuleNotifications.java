@@ -2,6 +2,7 @@ package pl.lumen.client.module.misc;
 
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 
 /** Pushes a toast whenever another module is switched on or off. */
 public final class ModuleNotifications extends Module {

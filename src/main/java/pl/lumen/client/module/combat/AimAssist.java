@@ -3,6 +3,7 @@ package pl.lumen.client.module.combat;
 import java.util.List;
 import net.minecraft.world.entity.LivingEntity;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.util.*;
 

@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.module.player.Fullbright;
 import pl.lumen.client.util.Mc;
 

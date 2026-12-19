@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.util.*;
 

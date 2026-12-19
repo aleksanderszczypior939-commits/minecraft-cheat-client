@@ -2,6 +2,7 @@ package pl.lumen.client.module.player;
 
 import net.minecraft.client.OptionInstance;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.mixin.OptionInstanceAccessor;
 import pl.lumen.client.util.*;

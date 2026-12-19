@@ -6,6 +6,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 
 public final class EntityEsp extends EspBase {
     private final Setting.Bool hostile = add(new Setting.Bool("Hostile", "Monsters (red)", true));

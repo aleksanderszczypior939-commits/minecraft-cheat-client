@@ -1,6 +1,7 @@
 package pl.lumen.client.module.combat;
 
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 
 public final class AntiKnockback extends Module {
     private static volatile boolean pushing;

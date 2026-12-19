@@ -2,6 +2,7 @@ package pl.lumen.client.module.player;
 
 import net.minecraft.client.gui.screens.DeathScreen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.util.*;
 

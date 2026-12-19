@@ -6,6 +6,7 @@ import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 
 public final class Esp extends EspBase {
     private final Setting.Bool players = add(new Setting.Bool("Players", "", true));

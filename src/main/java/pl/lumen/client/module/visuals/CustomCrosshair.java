@@ -1,6 +1,7 @@
 package pl.lumen.client.module.visuals;
 
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gfx.Draw;
 import pl.lumen.client.hud.Overlay;
 import pl.lumen.client.util.*;

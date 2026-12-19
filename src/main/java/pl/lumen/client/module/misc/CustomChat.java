@@ -6,6 +6,7 @@ import java.util.Locale;
 import net.minecraft.network.chat.Component;
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gui.ClickGui;
 import pl.lumen.client.util.Mc;
 

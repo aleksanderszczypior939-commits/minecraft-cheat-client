@@ -1,6 +1,7 @@
 package pl.lumen.client.module.movement;
 
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 
 public final class SafeWalk extends Module {
     private static volatile boolean active;

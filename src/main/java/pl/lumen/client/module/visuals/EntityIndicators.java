@@ -7,6 +7,7 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gfx.Draw;
 import pl.lumen.client.gfx.Theme;
 import pl.lumen.client.hud.Overlay;

@@ -3,6 +3,7 @@ package pl.lumen.client.module.player;
 import java.util.Random;
 import net.minecraft.world.InteractionHand;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.util.*;
 

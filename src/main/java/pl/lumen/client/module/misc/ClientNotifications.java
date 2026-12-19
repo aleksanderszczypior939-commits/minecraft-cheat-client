@@ -3,6 +3,7 @@ package pl.lumen.client.module.misc;
 import java.util.List;
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gfx.Draw;
 import pl.lumen.client.gfx.Theme;
 

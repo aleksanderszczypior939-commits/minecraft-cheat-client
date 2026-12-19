@@ -3,6 +3,7 @@ package pl.lumen.client.module.visuals;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gfx.Theme;
 
 public final class PlayerEsp extends EspBase {

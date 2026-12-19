@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import pl.lumen.client.Lumen;
 import pl.lumen.client.core.*;
+import pl.lumen.client.core.Module;
 import pl.lumen.client.gfx.Draw;
 import pl.lumen.client.gfx.Theme;
 import pl.lumen.client.hud.HudModule;
