@@ -18,6 +18,11 @@ import pl.lumen.client.Lumen;
 import pl.lumen.client.core.Module;
 import pl.lumen.client.core.SafetyGate;
 import pl.lumen.client.core.Setting;
+import pl.lumen.client.event.Events;
+import pl.lumen.client.util.Gizmo3d;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import java.util.concurrent.atomic.AtomicInteger;
 import pl.lumen.client.gui.ClickGui;
 import pl.lumen.client.hud.HudEditorScreen;
 import pl.lumen.client.module.misc.CustomChat;
@@ -119,6 +124,7 @@ public class LumenGameTest implements FabricClientGameTest {
             c.takeScreenshot("01-world");
 
             sweepEveryModule();
+            gizmoProbe();
             behaviours();
             guiPages();
             everythingAtOnce();
@@ -291,6 +297,23 @@ public class LumenGameTest implements FabricClientGameTest {
         c.computeOnClient(mc -> Lumen.config().switchProfile("default"));
         check("profile can be deleted", c.computeOnClient(mc -> Lumen.config().deleteProfile("gametest")), "");
         c.runOnClient(mc -> range.reset());
+    }
+
+    private void gizmoProbe() throws Exception {
+        platform();
+        AtomicInteger frames = new AtomicInteger();
+        var sub = c.computeOnClient(mc -> Lumen.bus().subscribe(Events.Render3D.class, e -> {
+            frames.incrementAndGet();
+            var p = mc.player;
+            Gizmo3d.box(new AABB(p.getX() + 2, p.getY(), p.getZ() + 3, p.getX() + 3, p.getY() + 2, p.getZ() + 4), 0xFFFF2020, 3f, 0x60FF2020, false);
+            Gizmo3d.line(p.position().add(0, 1, 0), p.position().add(5, 1, 5), 0xFF20FF20, 4f, true);
+            Gizmo3d.text("LUMEN", p.position().add(-2, 2, 4), 0xFFFFFFFF, 1f, true);
+        }));
+        sp.getServer().runCommand("tp @p 0 201 0 0 10");
+        c.waitTicks(15);
+        check("Render3D event fires every frame", frames.get() > 5, "frames " + frames.get());
+        c.takeScreenshot("06-gizmo-probe");
+        c.runOnClient(mc -> sub.close());
     }
 
     private void guiPages() throws Exception {
