@@ -37,6 +37,18 @@ public final class Lumen {
     private static final List<String> LOG = new ArrayList<>();
     private static int lastKey = Keys.NONE;
 
+    private static final java.util.ArrayDeque<Runnable> LATER = new java.util.ArrayDeque<>();
+
+    /** Runs the task at the start of the next client tick (the chat screen closes itself after a command, which would close a screen opened now). */
+    public static void later(Runnable task) { LATER.add(task); }
+
+    public static void runLater() {
+        Runnable r;
+        while ((r = LATER.poll()) != null) {
+            try { r.run(); } catch (RuntimeException e) { warn("Deferred task failed: " + e); }
+        }
+    }
+
     private Lumen() {}
 
     public static EventBus bus() { return bus; }

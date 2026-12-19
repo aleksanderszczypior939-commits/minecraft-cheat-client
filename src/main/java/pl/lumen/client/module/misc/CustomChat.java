@@ -96,6 +96,7 @@ public final class CustomChat extends Module {
             case "toggle" -> {
                 Module m = a.length > 1 ? find(a[1]) : null;
                 if (m == null) { Mc.say("Unknown module. Use the name without spaces, e.g. .toggle killaura"); return; }
+                if (m.isAction()) { Lumen.later(() -> Lumen.modules().toggle(m)); return; }
                 boolean ok = Lumen.modules().toggle(m);
                 if (ok) Mc.say(m.name() + (m.isAction() ? " opened" : m.enabled() ? " enabled" : " disabled"));
             }
@@ -132,7 +133,7 @@ public final class CustomChat extends Module {
                 Mc.say("Authorized " + a[1] + " (only private-network addresses ever work)");
             }
             case "clear" -> Mc.mc().gui.getChat().clearMessages(false);
-            case "gui" -> ClickGui.open();
+            case "gui" -> Lumen.later(ClickGui::open);
             default -> Mc.say("Unknown command. Try .help");
         }
     }

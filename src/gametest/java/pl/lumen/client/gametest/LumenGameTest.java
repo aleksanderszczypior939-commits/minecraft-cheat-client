@@ -124,6 +124,7 @@ public class LumenGameTest implements FabricClientGameTest {
             c.takeScreenshot("01-world");
 
             sweepEveryModule();
+            chatGui();
             gizmoProbe();
             behaviours();
             guiPages();
@@ -324,6 +325,18 @@ public class LumenGameTest implements FabricClientGameTest {
         c.getInput().releaseKey(292);
         c.waitTicks(5);
         c.runOnClient(mc -> sub.close());
+    }
+
+    private void chatGui() throws Exception {
+        c.getInput().pressKey(84); // T opens the chat
+        c.waitTicks(5);
+        c.getInput().typeChars(".gui");
+        c.getInput().pressKey(257); // Enter
+        c.waitTicks(10);
+        check("typing .gui in the real chat opens the menu", c.computeOnClient(mc -> mc.screen instanceof ClickGui), c.computeOnClient(mc -> String.valueOf(mc.screen)));
+        c.takeScreenshot("07-gui-from-chat");
+        c.runOnClient(mc -> mc.setScreen(null));
+        c.waitTicks(3);
     }
 
     private void guiPages() throws Exception {

@@ -19,6 +19,7 @@ public final class LumenClient implements ClientModInitializer {
         HudRenderer.register();
 
         ClientTickEvents.START_CLIENT_TICK.register(mc -> {
+            Lumen.runLater();
             if (mc.player != null && mc.level != null) Lumen.bus().post(new Events.PreTick());
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
