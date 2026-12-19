@@ -124,6 +124,58 @@ public final class Draw {
         round(cx - radius, cy - radius, radius * 2, radius * 2, radius, color);
     }
 
+
+    /**
+     * A straight line made of small filled runs, clipped to the screen. Lines are plain GUI fills, so they
+     * work wherever the GUI works. @return how many fills were issued.
+     */
+    public int line(int x0, int y0, int x1, int y1, int thickness, int color, int screenW, int screenH) {
+        color = a(color);
+        if (Colors.alpha(color) < 6) return 0;
+        int dx = x1 - x0, dy = y1 - y0;
+        int n = 0;
+        int t = Math.max(1, thickness);
+        if (Math.abs(dx) >= Math.abs(dy)) {
+            if (dx == 0) return 0;
+            int from = Math.min(x0, x1), to = Math.max(x0, x1);
+            from = Math.max(from, -t); to = Math.min(to, screenW + t);
+            int runStart = from;
+            int lastY = Integer.MIN_VALUE;
+            for (int x = from; x <= to; x++) {
+                int y = (int) Math.round(y0 + (double) dy * (x - x0) / dx);
+                if (y != lastY && lastY != Integer.MIN_VALUE) {
+                    n += run(runStart, lastY - t / 2, x - runStart, t, color, screenW, screenH);
+                    runStart = x;
+                }
+                lastY = y;
+            }
+            n += run(runStart, lastY - t / 2, to - runStart + 1, t, color, screenW, screenH);
+        } else {
+            int from = Math.min(y0, y1), to = Math.max(y0, y1);
+            from = Math.max(from, -t); to = Math.min(to, screenH + t);
+            int runStart = from;
+            int lastX = Integer.MIN_VALUE;
+            for (int y = from; y <= to; y++) {
+                int x = (int) Math.round(x0 + (double) dx * (y - y0) / dy);
+                if (x != lastX && lastX != Integer.MIN_VALUE) {
+                    n += run(lastX - t / 2, runStart, t, y - runStart, color, screenW, screenH);
+                    runStart = y;
+                }
+                lastX = x;
+            }
+            n += run(lastX - t / 2, runStart, t, to - runStart + 1, color, screenW, screenH);
+        }
+        return n;
+    }
+
+    private int run(int x, int y, int w, int h, int color, int screenW, int screenH) {
+        int x1 = Math.min(screenW, x + w), y1 = Math.min(screenH, y + h);
+        x = Math.max(0, x); y = Math.max(0, y);
+        if (x1 <= x || y1 <= y) return 0;
+        g.fill(x, y, x1, y1, color);
+        return 1;
+    }
+
     // ---- text
 
     public int width(String s, boolean bold) { return font.width(Txt.of(s, bold)); }
