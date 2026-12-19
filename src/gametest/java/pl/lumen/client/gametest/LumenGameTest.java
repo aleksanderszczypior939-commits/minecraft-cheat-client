@@ -302,20 +302,20 @@ public class LumenGameTest implements FabricClientGameTest {
         c.waitTicks(10);
         sp.getServer().runCommand("tp @p 0 201 0 0 10");
         c.waitTicks(5);
-        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitboxvisualizer", "blockoverlay")) {
+        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitbox", "blockoverlay")) {
             on(id);
             c.waitTicks(12);
             c.takeScreenshot("05-visual-" + id);
             off(id);
         }
-        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitboxvisualizer", "blockoverlay", "targethud",
-                "coordshud", "armorhud", "potioneffectshud", "fpspinghud", "modulelist", "watermark", "sessionstats", "worldinfo", "minimap", "customcrosshair")) {
+        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitbox", "blockoverlay", "targethud",
+                "coordshud", "armorhud", "potionhud", "fpshud", "modulelist", "watermark", "sessionstats", "worldinfo", "minimap", "crosshair")) {
             if (Lumen.modules().byId(id) != null) on(id);
         }
         c.waitTicks(20);
         c.takeScreenshot("04-visuals-and-hud");
-        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitboxvisualizer", "blockoverlay", "targethud",
-                "coordshud", "armorhud", "potioneffectshud", "fpspinghud", "modulelist", "watermark", "sessionstats", "worldinfo", "minimap", "customcrosshair")) {
+        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitbox", "blockoverlay", "targethud",
+                "coordshud", "armorhud", "potionhud", "fpshud", "modulelist", "watermark", "sessionstats", "worldinfo", "minimap", "crosshair")) {
             if (Lumen.modules().byId(id) != null) off(id);
         }
         sp.getServer().runCommand("kill @e[type=!minecraft:player]");

@@ -4,6 +4,7 @@
   "package": "pl.lumen.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "BlockMixin",
     "CameraMixin",
     "ChatComponentMixin",
     "ClientPacketListenerMixin",
