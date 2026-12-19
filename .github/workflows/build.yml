@@ -37,12 +37,14 @@ jobs:
           MESA_GLSL_VERSION_OVERRIDE: "450"
         run: |
           set -o pipefail
-          for attempt in 1 2; do
+          for attempt in 1 2 3; do
             xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --stacktrace 2>&1 | tee ci-out/gametest.log && break
             # the world sometimes does not load on a slow runner; that says nothing about the code, so try once more
             grep -q "Timeout loading world" build/run/clientGameTest/lumen-report.txt 2>/dev/null || break
             echo "world load timed out, retrying"
           done
+          # a timeout on the last attempt, or any failed check, must fail the job
+          ! grep -q "^FAIL" build/run/clientGameTest/lumen-report.txt
       - name: API signatures
         if: always()
         run: bash ci/probe.sh || true
