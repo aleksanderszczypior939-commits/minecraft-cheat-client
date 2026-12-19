@@ -185,7 +185,7 @@ public final class Lumen {
         boolean pressed = action == 1;
         if (mc.screen != null) return;
         if (pressed && key == config.menuKey()) {
-            pl.lumen.client.gui.ClickGui.open();
+            later(pl.lumen.client.gui.ClickGui::open);
             return;
         }
         for (Module module : modules.all()) {
