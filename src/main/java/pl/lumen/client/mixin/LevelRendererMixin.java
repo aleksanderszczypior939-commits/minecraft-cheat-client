@@ -11,14 +11,13 @@ import pl.lumen.client.util.Mc;
 
 @Mixin(LevelRenderer.class)
 public abstract class LevelRendererMixin {
-    /** Tells modules that a world frame starts; they queue what they want drawn (see Gizmo3d). */
+    /**
+     * Gizmos are collected for the whole frame and turned into draw calls when the frame graph runs,
+     * so they have to be submitted here, before the graph is built.
+     */
     @Inject(method = "renderLevel", at = @At("HEAD"))
-    private void lumen$render3d(com.mojang.blaze3d.resource.GraphicsResourceAllocator allocator, net.minecraft.client.DeltaTracker delta, boolean outline,
-                                net.minecraft.client.Camera camera, org.joml.Matrix4f m1, org.joml.Matrix4f m2, org.joml.Matrix4f m3,
-                                com.mojang.blaze3d.buffers.GpuBufferSlice fog, org.joml.Vector4f fogColor, boolean sky, CallbackInfo ci) {
-        pl.lumen.client.util.Gizmo3d.beginFrame();
+    private void lumen$render3d(CallbackInfo ci) {
         if (Lumen.bus() == null || !Mc.inWorld()) return;
-        pl.lumen.client.util.Gizmo3d.captureProjection(m1, m2, m3);
         Lumen.bus().post(new Events.Render3D(Mc.mc().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
     }
 }
