@@ -5,8 +5,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
-import net.minecraft.client.Minecraft;
 import pl.lumen.client.core.SafetyGate;
 import pl.lumen.client.event.Events;
 import pl.lumen.client.hud.HudRenderer;
@@ -31,9 +29,6 @@ public final class LumenClient implements ClientModInitializer {
         });
         ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> Lumen.onJoin(mc));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> Lumen.onLeave());
-        WorldRenderEvents.BEFORE_DEBUG_RENDER.register(context -> {
-            if (Minecraft.getInstance().level != null) Lumen.bus().post(new Events.Render3D(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
-        });
         ClientSendMessageEvents.ALLOW_CHAT.register(message -> !CustomChat.handleCommand(message));
         ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> {
             Lumen.config().save();

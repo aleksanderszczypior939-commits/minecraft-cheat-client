@@ -10,6 +10,7 @@
     "ClientPacketListenerMixin",
     "EntityMixin",
     "KeyboardHandlerMixin",
+    "LevelRendererMixin",
     "KeyboardInputMixin",
     "LivingEntityRendererMixin",
     "MinecraftAccessor",
