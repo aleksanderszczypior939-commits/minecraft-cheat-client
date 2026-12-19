@@ -124,6 +124,7 @@ public class LumenGameTest implements FabricClientGameTest {
             c.takeScreenshot("01-world");
 
             sweepEveryModule();
+            menuKeys();
             chatGui();
             gizmoProbe();
             behaviours();
@@ -325,6 +326,27 @@ public class LumenGameTest implements FabricClientGameTest {
         c.getInput().releaseKey(292);
         c.waitTicks(5);
         c.runOnClient(mc -> sub.close());
+    }
+
+    private void menuKeys() throws Exception {
+        for (int key : new int[] {344, 290, 260}) {
+            c.runOnClient(mc -> { mc.setScreen(null); Lumen.config().setMenuKey(key); });
+            c.waitTicks(3);
+            c.getInput().pressKey(key);
+            c.waitTicks(5);
+            check("menu key " + key + " opens the menu", c.computeOnClient(mc -> mc.screen instanceof pl.lumen.client.gui.ClickGui), c.computeOnClient(mc -> String.valueOf(mc.screen)));
+            c.runOnClient(mc -> mc.setScreen(null));
+            c.waitTicks(3);
+        }
+        // a module key
+        c.runOnClient(mc -> mod("sprint").setKey(295));
+        c.getInput().pressKey(295);
+        c.waitTicks(3);
+        check("a module keybind (F6) toggles its module", running("sprint"), "");
+        c.getInput().pressKey(295);
+        c.waitTicks(3);
+        check("pressing it again switches it off", !running("sprint"), "");
+        c.runOnClient(mc -> { mod("sprint").setKey(-1); Lumen.config().setMenuKey(344); });
     }
 
     private void chatGui() throws Exception {
