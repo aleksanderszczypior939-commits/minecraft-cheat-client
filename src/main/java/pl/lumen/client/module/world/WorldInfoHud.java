@@ -37,7 +37,7 @@ public final class WorldInfoHud extends HudModule {
             r.add(new String[] {"Time", String.format("%02d:%02d  day %d", hour, min, t / 24000)});
         }
         if (weather.get()) r.add(new String[] {"Weather", fake ? "clear" : level.isThundering() ? "thunder" : level.isRaining() ? "rain" : "clear"});
-        if (chunk.get()) r.add(new String[] {"Chunk", fake ? "8, -21" : p.chunkPosition().x() + ", " + p.chunkPosition().z()});
+        if (chunk.get()) r.add(new String[] {"Chunk", fake ? "8, -21" : p.chunkPosition().x + ", " + p.chunkPosition().z});
         if (speed.get()) {
             double bps = fake ? 4.3 : Math.hypot(p.getX() - p.xOld, p.getZ() - p.zOld) * 20;
             r.add(new String[] {"Speed", String.format("%.1f b/s", bps)});

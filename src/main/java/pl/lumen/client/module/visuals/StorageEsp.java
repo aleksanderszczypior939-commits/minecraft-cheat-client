@@ -60,7 +60,7 @@ public final class StorageEsp extends Module {
         var me = Mc.player();
         found.clear();
         if (level == null || me == null) return;
-        int r = (int) range.get() / 16 + 1;
+        int r = range.asInt() / 16 + 1;
         int cx = me.getBlockX() >> 4, cz = me.getBlockZ() >> 4;
         double limit = range.get() * range.get();
         for (int x = cx - r; x <= cx + r; x++) {
