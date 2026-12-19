@@ -6,7 +6,10 @@ version = "${project.mod_version}+mc${project.minecraft_version}"
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 
-repositories { mavenCentral() }
+repositories {
+    maven { name = 'CentralMirror'; url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
