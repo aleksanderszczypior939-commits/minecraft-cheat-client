@@ -162,29 +162,29 @@ public final class ClickGui extends Screen {
         d.text("Lumen", 48, 14, Theme.TEXT, true);
         d.text("MC " + Lumen.TARGET_MINECRAFT, 48, 25, Theme.FAINT);
 
-        int y = 50;
+        int y = 46;
         for (int i = 0; i < PAGE_NAMES.length; i++) {
             if (i == 6) {
                 d.rect(14, y + 3, SIDEBAR - 28, 1, Theme.BORDER);
-                y += 10;
+                y += 8;
             }
             boolean sel = page == i && SEARCH.text.isBlank();
-            boolean over = UI.hover(8, y, SIDEBAR - 16, 28);
+            boolean over = UI.hover(8, y, SIDEBAR - 16, 24);
             float t = UI.anim(Map.entry("nav", i), sel ? 1f : over ? 0.4f : 0f, 18f);
-            if (t > 0.01f) d.round(8, y, SIDEBAR - 16, 28, 8, Colors.fade(Theme.CARD_HOVER, t));
-            if (sel) d.roundGradient(8, y + 6, 3, 16, 1, Theme.ACCENT, Theme.ACCENT2);
+            if (t > 0.01f) d.round(8, y, SIDEBAR - 16, 24, 8, Colors.fade(Theme.CARD_HOVER, t));
+            if (sel) d.roundGradient(8, y + 4, 3, 16, 1, Theme.ACCENT, Theme.ACCENT2);
             String[] icon = i < 6 ? Icons.of(Category.values()[i]) : new String[][] {Icons.PROFILES, Icons.FRIENDS, Icons.SAFETY, Icons.WAYPOINTS, Icons.BINDS}[i - 6];
-            Icons.draw(d, icon, 20, y + 6, 2, Colors.mix(Theme.DIM, Theme.ACCENT2, t));
-            d.text(PAGE_NAMES[i], 44, y + 10, Colors.mix(Theme.DIM, Theme.TEXT, Math.max(t, over ? 0.7f : 0f)), sel);
+            Icons.draw(d, icon, 20, y + 4, 2, Colors.mix(Theme.DIM, Theme.ACCENT2, t));
+            d.text(PAGE_NAMES[i], 44, y + 8, Colors.mix(Theme.DIM, Theme.TEXT, Math.max(t, over ? 0.7f : 0f)), sel);
             final int target = i;
-            UI.hit(8, y, SIDEBAR - 16, 28, b -> {
+            UI.hit(8, y, SIDEBAR - 16, 24, b -> {
                 if (b != 0) return false;
                 page = target;
                 SEARCH.set("");
                 UI.stopEditing();
                 return true;
             });
-            y += 29;
+            y += 25;
         }
         // safety state chip at the bottom
         SafetyGate.State st = Lumen.gate().state();
