@@ -4,8 +4,14 @@
   "version": "${version}",
   "name": "Lumen Client",
   "description": "Modular client with ClickGUI and HUD editor. Gameplay-affecting modules work only in single-player and authorized private test servers.",
+  "authors": ["Lumen"],
+  "license": "MIT",
+  "icon": "assets/lumen/icon.png",
   "environment": "client",
-  "entrypoints": {},
+  "entrypoints": {
+    "client": ["pl.lumen.client.LumenClient"]
+  },
+  "mixins": ["lumen.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "${minecraft_version}",

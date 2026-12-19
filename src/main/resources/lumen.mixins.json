@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "pl.lumen.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CameraMixin",
+    "ChatComponentMixin",
+    "ClientPacketListenerMixin",
+    "EntityMixin",
+    "KeyboardHandlerMixin",
+    "KeyboardInputMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftAccessor",
+    "MinecraftMixin",
+    "ModelBlockRendererMixin",
+    "MultiPlayerGameModeAccessor",
+    "MultiPlayerGameModeMixin",
+    "OptionInstanceAccessor",
+    "PlayerMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

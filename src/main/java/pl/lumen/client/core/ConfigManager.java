@@ -36,6 +36,7 @@ public final class ConfigManager {
 
     public String activeProfile() { return profile; }
     public int menuKey() { return menuKey; }
+    public boolean loading() { return loading; }
     public void setMenuKey(int key) { menuKey = key; markDirty(); }
 
     public void markDirty() {

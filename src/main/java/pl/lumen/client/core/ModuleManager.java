@@ -88,6 +88,17 @@ public final class ModuleManager {
         return true;
     }
 
+    /** Deactivates every module without touching its enabled flag (used when the game closes). */
+    public void shutdown() {
+        for (Module m : modules.values()) {
+            try {
+                m.setActive(false);
+            } catch (RuntimeException | LinkageError ignored) {
+                // closing anyway
+            }
+        }
+    }
+
     /** Re-evaluates which enabled modules may run. Call when the gate state changes. */
     public void refresh() {
         modules.values().forEach(this::apply);
