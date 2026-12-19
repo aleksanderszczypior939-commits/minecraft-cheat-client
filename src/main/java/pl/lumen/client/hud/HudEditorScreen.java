@@ -92,7 +92,10 @@ public final class HudEditorScreen extends Screen {
             });
         }
         drawPanel(d, all);
-        d.centered("Drag elements to move them \u2022 drag the corner handle to resize \u2022 Esc to close", width / 2, 6, Theme.DIM, false);
+        String hint = "Drag to move \u2022 corner handle to resize \u2022 Esc to close";
+        int hw = d.width(hint) + 20;
+        d.round(width / 2 - hw / 2, 2, hw, 18, 6, 0xE0101118);
+        d.centered(hint, width / 2, 6, Theme.DIM, false);
     }
 
     private void drawPanel(Draw d, List<HudModule> all) {

@@ -18,7 +18,7 @@ public final class WorldInfoHud extends HudModule {
     private final Setting.Bool speed = add(new Setting.Bool("Speed", "Your speed in blocks per second", true));
 
     public WorldInfoHud() {
-        super("worldinfo", "World Information", "Shows biome, light, time, weather and more.", 0.01, 0.25);
+        super("worldinfo", "World Information", "Shows biome, light, time, weather and more.", 0.01, 0.30);
     }
 
     private List<String[]> rows(boolean preview) {

@@ -20,7 +20,7 @@ public final class ModuleList extends HudModule {
 
     private List<String> names(boolean preview) {
         List<String> out = new ArrayList<>();
-        if (preview) return List.of("KillAura", "Sprint", "Fullbright", "Coordinates HUD");
+        if (preview) return new ArrayList<>(List.of("KillAura", "Sprint", "Fullbright", "Coordinates HUD"));
         for (Module m : Lumen.modules().all()) {
             if (m.active() && !(m instanceof ModuleList)) out.add(m.name() + (suffix.get() && !m.suffix().isEmpty() ? " " + m.suffix() : ""));
         }

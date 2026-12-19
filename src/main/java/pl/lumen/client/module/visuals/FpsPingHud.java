@@ -13,7 +13,7 @@ public final class FpsPingHud extends HudModule {
     private final Setting.Bool memory = add(new Setting.Bool("Memory", "Show memory in use", false));
 
     public FpsPingHud() {
-        super("fpshud", "FPS and Ping HUD", "Shows frame rate and network latency.", 0.01, 0.12);
+        super("fpshud", "FPS and Ping HUD", "Shows frame rate and network latency.", 0.01, 0.21);
     }
 
     private String[][] entries(boolean preview) {

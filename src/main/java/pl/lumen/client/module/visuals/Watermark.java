@@ -7,7 +7,7 @@ import pl.lumen.client.hud.HudModule;
 
 public final class Watermark extends HudModule {
     public Watermark() {
-        super("watermark", "Watermark", "Shows the client name.", 0.01, 0.9);
+        super("watermark", "Watermark", "Shows the client name.", 0.01, 0.93);
     }
 
     @Override public int width(Draw d, boolean preview) { return d.width("Lumen", true) + d.width("MC " + Lumen.TARGET_MINECRAFT) + 36; }

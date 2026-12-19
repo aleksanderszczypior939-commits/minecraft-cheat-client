@@ -16,7 +16,7 @@ public final class ArmorHud extends HudModule {
     private final Setting.Bool offhand = add(new Setting.Bool("Offhand", "Include the offhand item", false));
 
     public ArmorHud() {
-        super("armorhud", "Armor HUD", "Shows your armor with its durability.", 0.02, 0.6);
+        super("armorhud", "Armor HUD", "Shows your armor with its durability.", 0.70, 0.30);
     }
 
     private ItemStack[] stacks(boolean preview) {

@@ -8,7 +8,7 @@ import pl.lumen.client.hud.HudModule;
 
 public final class SessionStatsHud extends HudModule {
     public SessionStatsHud() {
-        super("sessionstats", "Session Statistics", "Time played, attacks, kills, deaths, blocks broken, distance and damage taken this session.", 0.85, 0.35);
+        super("sessionstats", "Session Statistics", "Time played, attacks, kills, deaths, blocks broken, distance and damage taken this session.", 0.50, 0.01);
     }
 
     private String[][] rows(boolean preview) {

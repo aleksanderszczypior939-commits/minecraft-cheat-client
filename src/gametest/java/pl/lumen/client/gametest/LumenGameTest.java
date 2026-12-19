@@ -88,6 +88,14 @@ public class LumenGameTest implements FabricClientGameTest {
         c.waitTicks(15);
     }
 
+    /** Teleports the player up and waits until the fall is really over. */
+    private void fallFrom(double height) throws Exception {
+        sp.getServer().runCommand("tp @p 0 " + height + " 0");
+        c.waitFor(mc -> mc.player != null && !mc.player.onGround(), 40);
+        c.waitFor(mc -> mc.player != null && mc.player.onGround(), 400);
+        c.waitTicks(3);
+    }
+
     private Zombie zombie() throws Exception {
         return c.computeOnClient(mc -> {
             for (Entity e : mc.level.entitiesForRendering()) if (e instanceof Zombie z) return z;
@@ -193,17 +201,12 @@ public class LumenGameTest implements FabricClientGameTest {
 
         // Fall damage control, then NoFall
         heal();
-        sp.getServer().runCommand("tp @p 0 210 0");
-        c.waitFor(mc -> mc.player != null && mc.player.onGround(), 200);
+        fallFrom(212);
         float afterControl = health();
         check("control: falling without NoFall hurts", afterControl < 20f, "health " + afterControl);
         heal();
         on("nofall");
-        sp.getServer().runCommand("tp @p 0 215 0");
-        sp.getServer().runCommand("fill -20 202 -20 20 214 20 minecraft:air");
-        c.waitTicks(2);
-        sp.getServer().runCommand("tp @p 0 240 0");
-        c.waitFor(mc -> mc.player != null && mc.player.onGround(), 400);
+        fallFrom(240);
         float afterNoFall = health();
         check("NoFall prevents most of a 39 block fall (it would be lethal)", afterNoFall >= 15f, "health " + afterNoFall);
         off("nofall");
@@ -257,12 +260,22 @@ public class LumenGameTest implements FabricClientGameTest {
         c.takeScreenshot("02-freecam");
         off("freecam");
         check("FreeCam deactivates", !c.computeOnClient(mc -> FreeCam.cameraActive()), "");
+        sp.getServer().runCommand("setblock 0 200 4 minecraft:diamond_ore");
+        sp.getServer().runCommand("setblock 2 200 4 minecraft:iron_ore");
+        sp.getServer().runCommand("tp @p 0 201 0 0 40");
+        c.waitTicks(10);
+        c.takeScreenshot("03-xray-off");
         on("xray");
-        c.waitTicks(30);
-        check("X-Ray is rendering", c.computeOnClient(mc -> XRay.isRendering()), "");
-        c.takeScreenshot("03-xray");
-        off("xray");
         c.waitTicks(20);
+        sp.getClientWorld().waitForChunksRender();
+        c.waitTicks(40);
+        check("X-Ray is rendering", c.computeOnClient(mc -> XRay.isRendering()), "");
+        c.takeScreenshot("03-xray-on");
+        off("xray");
+        sp.getClientWorld().waitForChunksRender();
+        c.waitTicks(20);
+        sp.getServer().runCommand("setblock 0 200 4 minecraft:stone");
+        sp.getServer().runCommand("setblock 2 200 4 minecraft:stone");
 
         // Config profiles
         Module aura = mod("killaura");
@@ -287,6 +300,14 @@ public class LumenGameTest implements FabricClientGameTest {
         sp.getServer().runCommand("setblock -3 201 4 minecraft:chest");
         sp.getServer().runCommand("summon minecraft:item 2 201 2 {Item:{id:\"minecraft:diamond\",count:3}}");
         c.waitTicks(10);
+        sp.getServer().runCommand("tp @p 0 201 0 0 10");
+        c.waitTicks(5);
+        for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitboxvisualizer", "blockoverlay")) {
+            on(id);
+            c.waitTicks(12);
+            c.takeScreenshot("05-visual-" + id);
+            off(id);
+        }
         for (String id : List.of("esp", "playeresp", "entityesp", "itemesp", "tracers", "nametags", "storageesp", "chams", "hitboxvisualizer", "blockoverlay", "targethud",
                 "coordshud", "armorhud", "potioneffectshud", "fpspinghud", "modulelist", "watermark", "sessionstats", "worldinfo", "minimap", "customcrosshair")) {
             if (Lumen.modules().byId(id) != null) on(id);
@@ -309,6 +330,7 @@ public class LumenGameTest implements FabricClientGameTest {
         c.runOnClient(mc -> mc.setScreen(new HudEditorScreen(null)));
         c.waitTicks(20);
         check("HUD editor opens", c.computeOnClient(mc -> mc.screen instanceof HudEditorScreen), "");
+        check("HUD editor drew every preview without a module crashing", c.computeOnClient(mc -> Lumen.log().isEmpty()), c.computeOnClient(mc -> String.valueOf(Lumen.log())));
         c.takeScreenshot("11-hud-editor");
         c.runOnClient(mc -> mc.setScreen(null));
         c.waitTicks(3);
