@@ -30,6 +30,11 @@ public final class HudRenderer {
         if (mc.screen instanceof ClickGui || mc.screen instanceof HudEditorScreen) return;
         Draw d = new Draw(graphics);
         float partial = delta.getGameTimeDeltaPartialTick(false);
+        try {
+            pl.lumen.client.util.Gizmo3d.flush(d);
+        } catch (RuntimeException e) {
+            Lumen.warn("World overlay failed: " + e);
+        }
         for (Module m : Lumen.modules().all()) {
             if (m instanceof HudModule h && h.active()) drawElement(d, h, false, partial, false);
         }

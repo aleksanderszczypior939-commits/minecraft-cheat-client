@@ -17,6 +17,7 @@ public abstract class LevelRendererMixin {
      */
     @Inject(method = "renderLevel", at = @At("HEAD"))
     private void lumen$render3d(CallbackInfo ci) {
+        pl.lumen.client.util.Gizmo3d.beginFrame();
         if (Lumen.bus() == null || !Mc.inWorld()) return;
         Lumen.bus().post(new Events.Render3D(Mc.mc().getDeltaTracker().getGameTimeDeltaPartialTick(false)));
     }
