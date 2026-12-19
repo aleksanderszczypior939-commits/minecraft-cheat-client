@@ -47,3 +47,13 @@ tasks.register('printClasspath') {
     def cp = sourceSets.main.compileClasspath
     doLast { println 'CP=' + cp.asPath }
 }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'lumen-gametest'
+        enableGameTests = false
+        enableClientGameTests = true
+        eula = true
+    }
+}

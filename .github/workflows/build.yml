@@ -27,6 +27,17 @@ jobs:
           mkdir -p ci-out
           set -o pipefail
           ./gradlew build --stacktrace 2>&1 | tee ci-out/build.log
+      - name: Install headless graphics
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libgbm1 libxrandr2 libxinerama1 libxcursor1 libxi6 libxxf86vm1
+      - name: In-game tests
+        timeout-minutes: 25
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          MESA_GL_VERSION_OVERRIDE: "4.5"
+          MESA_GLSL_VERSION_OVERRIDE: "450"
+        run: |
+          set -o pipefail
+          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --stacktrace 2>&1 | tee ci-out/gametest.log
       - name: API signatures
         if: always()
         run: bash ci/probe.sh || true
@@ -37,4 +48,10 @@ jobs:
         run: |
           echo "${{ job.status }}" > ci-out/status.txt
           cp build/libs/*.jar ci-out/ 2>/dev/null || true
+          D=build/run/clientGameTest
+          mkdir -p ci-out/screens
+          cp $D/screenshots/*.png ci-out/screens/ 2>/dev/null || true
+          cp $D/lumen-report.txt ci-out/ 2>/dev/null || true
+          cp $D/logs/latest.log ci-out/game-latest.log 2>/dev/null || true
+          cp -r $D/crash-reports ci-out/ 2>/dev/null || true
           bash ci/publish.sh

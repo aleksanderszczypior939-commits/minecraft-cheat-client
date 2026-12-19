@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "lumen-gametest",
+  "version": "1.0.0",
+  "name": "Lumen in-game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["pl.lumen.client.gametest.LumenGameTest"]
+  },
+  "depends": { "fabricloader": "*", "minecraft": "*" }
+}
