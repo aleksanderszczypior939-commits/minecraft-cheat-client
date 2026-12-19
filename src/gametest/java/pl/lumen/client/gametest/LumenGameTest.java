@@ -313,6 +313,16 @@ public class LumenGameTest implements FabricClientGameTest {
         c.waitTicks(15);
         check("Render3D event fires every frame", frames.get() > 5, "frames " + frames.get());
         c.takeScreenshot("06-gizmo-probe");
+        // Does vanilla draw its own gizmos here? F3+G shows chunk borders.
+        c.getInput().holdKey(292);
+        c.getInput().pressKey(71);
+        c.getInput().releaseKey(292);
+        c.waitTicks(15);
+        c.takeScreenshot("06-vanilla-chunk-borders");
+        c.getInput().holdKey(292);
+        c.getInput().pressKey(71);
+        c.getInput().releaseKey(292);
+        c.waitTicks(5);
         c.runOnClient(mc -> sub.close());
     }
 
